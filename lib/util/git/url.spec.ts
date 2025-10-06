@@ -26,6 +26,7 @@ describe('util/git/url', () => {
         protocols: ['https'],
         query: {},
         ref: '',
+        repo_path: '',
         resource: 'gitlab.com',
         search: '',
         source: 'gitlab.com',
@@ -33,6 +34,62 @@ describe('util/git/url', () => {
         token: '',
         user: '',
       });
+    });
+
+    it('handles hostname git replacement correctly', () => {
+      // Test URL that might have hostname issues with .git suffix
+      const result = parseGitUrl('https://git.example.com/owner/repo.git');
+      expect(result.name).toBe('repo');
+      expect(result.owner).toBe('owner');
+      expect(result.git_suffix).toBe(true);
+      expect(result.full_name).toBe('owner/repo');
+    });
+
+    it('handles decodeURIComponent for names and owners', () => {
+      // Test URL with encoded characters
+      const result = parseGitUrl(
+        'https://git.example.com/my%20owner/my%20repo.git',
+      );
+      expect(result.name).toBe('my repo');
+      expect(result.owner).toBe('my owner');
+      expect(result.git_suffix).toBe(true);
+      expect(result.full_name).toBe('my owner/my repo');
+    });
+
+    it('demonstrates the fix for hostname git replacement', () => {
+      // This test demonstrates what the fix accomplishes
+
+      // Test case 1: Regular git URL with .git suffix
+      const regularUrl = parseGitUrl('https://github.com/owner/repo.git');
+      expect(regularUrl.name).toBe('repo');
+      expect(regularUrl.owner).toBe('owner');
+      expect(regularUrl.git_suffix).toBe(true);
+      expect(regularUrl.full_name).toBe('owner/repo');
+
+      // Test case 2: URL with encoded characters (what the fix improves)
+      const encodedUrl = parseGitUrl(
+        'https://git.company.com/team%20name/project%20repo.git',
+      );
+      expect(encodedUrl.name).toBe('project repo'); // ✅ AFTER FIX: Properly decoded
+      expect(encodedUrl.owner).toBe('team name'); // ✅ AFTER FIX: Properly decoded
+      expect(encodedUrl.git_suffix).toBe(true);
+      expect(encodedUrl.full_name).toBe('team name/project repo');
+
+      // Test case 3: Complex hostname with path
+      const complexUrl = parseGitUrl(
+        'https://git.internal.com/group/subgroup/my-project.git',
+      );
+      expect(complexUrl.name).toBe('my-project');
+      expect(complexUrl.owner).toBe('group/subgroup');
+      expect(complexUrl.git_suffix).toBe(true);
+      expect(complexUrl.full_name).toBe('group/subgroup/my-project');
+
+      // Test case 4: URL without .git suffix
+      const noGitSuffix = parseGitUrl('https://gitlab.com/owner/repo');
+      expect(noGitSuffix.name).toBe('repo');
+      expect(noGitSuffix.owner).toBe('owner');
+      expect(noGitSuffix.git_suffix).toBe(false); // ✅ AFTER FIX: Correctly detects no .git
+      expect(noGitSuffix.full_name).toBe('owner/repo');
     });
   });
 

@@ -198,8 +198,8 @@ importers:
         specifier: 11.3.2
         version: 11.3.2
       git-url-parse:
-        specifier: 16.1.0
-        version: 16.1.0
+        specifier: github:devopsprathamesh/git-url-parse-patched#master
+        version: https://codeload.github.com/devopsprathamesh/git-url-parse-patched/tar.gz/2df10b352cd300b9fbe5e24d32bcd398928b7973
       github-url-from-git:
         specifier: 1.5.0
         version: 1.5.0
@@ -3737,8 +3737,9 @@ packages:
   git-up@8.1.1:
     resolution: {integrity: sha512-FDenSF3fVqBYSaJoYy1KSc2wosx0gCvKP+c+PRBht7cAaiCeQlBtfBDX9vgnNOHmdePlSFITVcn4pFfcgNvx3g==}
 
-  git-url-parse@16.1.0:
-    resolution: {integrity: sha512-cPLz4HuK86wClEW7iDdeAKcCVlWXmrLpb2L+G9goW0Z1dtpNS6BXXSOckUTlJT/LDQViE1QZKstNORzHsLnobw==}
+  git-url-parse@https://codeload.github.com/devopsprathamesh/git-url-parse-patched/tar.gz/2df10b352cd300b9fbe5e24d32bcd398928b7973:
+    resolution: {tarball: https://codeload.github.com/devopsprathamesh/git-url-parse-patched/tar.gz/2df10b352cd300b9fbe5e24d32bcd398928b7973}
+    version: 16.1.0
 
   github-from-package@0.0.0:
     resolution: {integrity: sha512-SyHy3T1v2NUXn29OsWdxmK6RwHD+vkj3v8en8AOBZ1wBQ/hCAQ5bAQTD02kW4W9tUp/3Qh6J8r9EvntiyCmOOw==}
@@ -10667,7 +10668,7 @@ snapshots:
       is-ssh: 1.4.1
       parse-url: 9.2.0
 
-  git-url-parse@16.1.0:
+  git-url-parse@https://codeload.github.com/devopsprathamesh/git-url-parse-patched/tar.gz/2df10b352cd300b9fbe5e24d32bcd398928b7973:
     dependencies:
       git-up: 8.1.1
 
